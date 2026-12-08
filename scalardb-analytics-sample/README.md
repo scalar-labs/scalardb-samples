@@ -52,7 +52,7 @@ SELECT * FROM scalardb.mysqlns.orders LIMIT 10;
 SELECT * FROM scalardb.cassandrans.lineitem LIMIT 10;
 
 -- Query PostgreSQL tables
-SELECT * FROM postgres.public.customer LIMIT 10;
+SELECT * FROM postgres.sample_ns.customer LIMIT 10;
 ```
 
 ## Stop services

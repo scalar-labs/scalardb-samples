@@ -2,7 +2,7 @@
 # - https://hub.docker.com/_/eclipse-temurin/tags
 FROM eclipse-temurin:17.0.21_9-jre-resolute@sha256:d532593b4d17f9455bcc74b4b45046fd0f9799db3b50b3486091e3e33ad99a26
 
-ENV SPARK_VERSION=3.5.9 \
+ENV SPARK_VERSION=3.5.10 \
     HADOOP_VERSION=3 \
     SPARK_HOME=/opt/spark \
     PATH="/opt/spark/bin:/opt/spark/sbin:${PATH}" \
@@ -26,7 +26,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
 # together with the archive, so that a replaced archive cannot pass the verification.
 # You can confirm the checksum value in the ".sha512" file of the archive in:
 # - https://dlcdn.apache.org/spark/
-ARG SPARK_SHA512=66097faf48b12f8673dc13256a44d731c27c86a5831cd8ca930c6fd9dd9bdf31d40593095e959461351d55da1a8e3ad5ed95e0b4b51bea87ca3989ab002ea8ce
+ARG SPARK_SHA512=45b47b81e28e78ec9604f42615e9dd751f5bfad83cce7e5400d11409bd5425a86748e996496981284312c5f75697606c85c75bca7c7aa09a692b6d4594353e88
 RUN SPARK_ARCHIVE="spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}.tgz" && \
     curl -fsSL -o "${SPARK_ARCHIVE}" "https://dlcdn.apache.org/spark/spark-${SPARK_VERSION}/${SPARK_ARCHIVE}" && \
     echo "${SPARK_SHA512}  ${SPARK_ARCHIVE}" | sha512sum -c - && \
