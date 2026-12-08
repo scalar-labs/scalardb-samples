@@ -28,7 +28,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
 # - https://dlcdn.apache.org/spark/
 ARG SPARK_SHA512=45b47b81e28e78ec9604f42615e9dd751f5bfad83cce7e5400d11409bd5425a86748e996496981284312c5f75697606c85c75bca7c7aa09a692b6d4594353e88
 RUN SPARK_ARCHIVE="spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}.tgz" && \
-    curl -fsSL -o "${SPARK_ARCHIVE}" "https://dlcdn.apache.org/spark/spark-${SPARK_VERSION}/${SPARK_ARCHIVE}" && \
+    curl -fsSL -o "${SPARK_ARCHIVE}" "https://www.apache.org/dyn/closer.lua/spark/spark-${SPARK_VERSION}/${SPARK_ARCHIVE}?action=download" && \
     echo "${SPARK_SHA512}  ${SPARK_ARCHIVE}" | sha512sum -c - && \
     tar -xzf "${SPARK_ARCHIVE}" -C /opt && \
     mv "/opt/spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION}" "${SPARK_HOME}" && \
