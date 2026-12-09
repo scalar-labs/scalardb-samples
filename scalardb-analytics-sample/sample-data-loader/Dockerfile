@@ -1,13 +1,13 @@
 # You can see sha256 hash in the following page:
 # - https://hub.docker.com/_/eclipse-temurin/tags
-FROM eclipse-temurin:17.0.21_9-jdk-resolute@sha256:b5e475b49399b918176adc274c95e02db1057f8d6dbc891dad17d29d811c5a5c AS builder
+FROM eclipse-temurin:17.0.21.1_2-jdk-resolute@sha256:7737c8b6d29a94aaf7ae446eb5cb778a6ed324b6214415571c7e61d5b9b3e785 AS builder
 
 COPY . /app
 WORKDIR /app
 
 RUN chmod +x gradlew && ./gradlew installDist
 
-FROM eclipse-temurin:17.0.21_9-jre-resolute@sha256:d532593b4d17f9455bcc74b4b45046fd0f9799db3b50b3486091e3e33ad99a26
+FROM eclipse-temurin:17.0.21.1_2-jre-resolute@sha256:56f93f071f9d14ff2994654fffae14db6d0d875f6cf13f50ec4ebf4e73ba6738
 
 RUN export DEBIAN_FRONTEND=noninteractive \
  && apt-get update \
